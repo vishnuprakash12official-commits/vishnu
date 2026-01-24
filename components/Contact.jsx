@@ -83,11 +83,11 @@ const Contact = () => {
       text: "Follow on Instagram",
     },
     {
-      name: "Twitter",
-      icon: <FaXTwitter />,
-      href: "https://twitter.com/",
+      name: "Resume",
+      icon: <PiFilePdfFill />,
+      href: "https://drive.google.com/file/d/1ULsdCheBkMAcr7s6C9F6w7uLxhAe0fCt/view?usp=sharing",
       color: "hover:bg-black border border-white/10",
-      text: "Follow on X",
+      text: "Resume",
     },
     {
       name: "Email",
