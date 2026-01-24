@@ -4,8 +4,10 @@ import React, { useEffect, useRef } from "react";
 import Link from "next/link";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+
 import { FaGithub, FaLinkedin, FaInstagram, FaXTwitter } from "react-icons/fa6";
 import { MdEmail } from "react-icons/md";
+import { PiFilePdfFill } from "react-icons/pi";
 
 const Contact = () => {
   const containerRef = useRef(null);
@@ -53,6 +55,13 @@ const Contact = () => {
 
   const socialLinks = [
     {
+      name: "Resume",
+      icon: <PiFilePdfFill />,
+      href: "https://drive.google.com/file/d/1ULsdCheBkMAcr7s6C9F6w7uLxhAe0fCt/view?usp=sharing",
+      color: "hover:bg-red-600 ring-1 ring-red-500/40",
+      text: "View Resume",
+    },
+    {
       name: "GitHub",
       icon: <FaGithub />,
       href: "https://github.com/vishnuprakash12official-commits",
@@ -62,7 +71,7 @@ const Contact = () => {
     {
       name: "LinkedIn",
       icon: <FaLinkedin />,
-      href: "https://www.linkedin.com/in/vishnu-prakash-suthar-3679293a7/", // Or personal if updated
+      href: "https://www.linkedin.com/in/vishnu-prakash-suthar-3679293a7/",
       color: "hover:bg-[#0077b5]",
       text: "Connect on LinkedIn",
     },
@@ -76,7 +85,7 @@ const Contact = () => {
     {
       name: "Twitter",
       icon: <FaXTwitter />,
-      href: "https://twitter.com/", // Placeholder, update if user provides
+      href: "https://twitter.com/",
       color: "hover:bg-black border border-white/10",
       text: "Follow on X",
     },
@@ -106,11 +115,13 @@ const Contact = () => {
         >
           Let&apos;s work together.
         </h2>
+
         <p
           ref={textRef}
           className="text-lg md:text-xl text-neutral-400 mb-12 max-w-2xl mx-auto"
         >
-          Creating unique digital experiences. Reach out for collaborations or just say hi.
+          Creating unique digital experiences. Reach out for collaborations or
+          just say hi.
         </p>
 
         <div
@@ -122,22 +133,21 @@ const Contact = () => {
               key={index}
               href={link.href}
               target="_blank"
-              className={`group relative flex items-center gap-3 px-6 py-4 rounded-full bg-neutral-900 border border-white/5 transition-all duration-300 transform hover:-translate-y-2 hover:shadow-2xl ${link.color}`}
+              rel="noopener noreferrer"
+              className={`group relative flex items-center gap-3 px-6 py-4 rounded-full 
+              bg-neutral-900 border border-white/5 transition-all duration-300 
+              transform hover:-translate-y-2 hover:shadow-2xl ${link.color}`}
             >
               <span className="text-2xl group-hover:scale-110 transition-transform duration-300">
                 {link.icon}
               </span>
-              <span className="font-medium hidden md:block">{link.name}</span>
-
-              {/* Tooltip-like text on hover for mobile could be added, but keeping cleaner */}
+              <span className="font-medium hidden md:block">
+                {link.name}
+              </span>
             </Link>
           ))}
         </div>
       </div>
-
-      {/* <footer className="absolute bottom-6 text-sm text-neutral-600">
-        &copy; {new Date().getFullYear()} Creative Ambition. All rights reserved.
-      </footer> */}
     </section>
   );
 };
